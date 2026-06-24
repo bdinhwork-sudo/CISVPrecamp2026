@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISV Hogwarts - Hogwarts Cinematic Invitation</title>
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts hỗ trợ tiếng Việt phong cách điện ảnh cao cấp -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght=700;900&family=Cinzel:wght=400;600;700;900&family=EB+Garamond:ital,wght=0,400..800;1,400..800&family=Lora:ital,wght=0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'EB Garamond', 'Lora', 'Times New Roman', serif !important;
+            background-color: #02050a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Chặn cuộn trang khi chưa mở thư */
+        body.intro-active {
+            overflow: hidden;
+        }
+        
+        h2, h3, h4, .magic-font, .magic-title, .vietnamese-title {
+            font-family: 'Lora', 'Times New Roman', serif !important;
+        }
+        
+        h1, .magic-brand, .wood-sign, .pure-english-title {
+            font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif !important;
+        }
+
+        .cinzel-decorative {
+            font-family: 'Cinzel Decorative', 'Cinzel', 'Georgia', serif !important;
+        }
+        
+        /* Parchment style cards (Bản đồ da dê cổ kính có bóng đổ và lọc màu sepia điện ảnh) */
+        .parchment {
+            background-color: #ebdcb9;
+            background-image: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.15) 100%);
+            color: #1c120c;
+            border: 2px solid #543514;
+            box-shadow: 
+                0 15px 50px rgba(0,0,0,0.9), 
+                inset 0 0 50px rgba(99, 64, 28, 0.4);
+            filter: sepia(0.2) contrast(1.05);
+            position: relative;
+        }
+        .parchment::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(99, 64, 28, 0.2);
+            pointer-events: none;
+        }
+        
+        /* Midnight misty starry night background (Bầu trời đêm điện ảnh mịt mù sương khói) */
+        .magic-stars {
+            background-image: 
+                linear-gradient(to bottom, rgba(2, 5, 10, 0.88), rgba(2, 5, 10, 0.96)),
+                url('https://lh3.googleusercontent.com/d/1kTuiK8w6g4knHHHNY3alyyJUrShPDjrh');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* HIỆU ỨNG SƯƠNG MÙ VOLUMETRIC ĐỘNG (Layer 2) */
+        .fog-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 0.12;
+        }
+        .fog-layer {
+            position: absolute;
+            width: 200%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.04) 20%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 80%, transparent);
+            filter: blur(50px);
+            animation: fogMove 80s linear infinite;
+        }
+        @keyframes fogMove {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* HIỆU ỨNG THU PHÓNG CAMERA ĐIỆN ẢNH (Cinematic Zoom) */
+        .cinematic-zoom {
+            animation: cinematicZoom 35s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes cinematicZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* ÁNH SÁNG TỪ ĐẠI SẢNH ĐƯỜNG (Great Hall Glow) */
+        .castle-light {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 80%, rgba(253, 186, 116, 0.18) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .house-hover {
+            transition: all 0.3s ease;
+        }
+        .house-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(186, 140, 47, 0.25);
+        }
+        
+        /* Hiệu ứng chữ vàng kim loại điện ảnh cổ kính */
+        .gold-foil-text {
+            background: linear-gradient(to bottom, #fff7dc 0%, #d4af37 40%, #aa7c11 70%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.95));
+        }
+        
+        /* Bảng gỗ chỉ hướng phong cách Gothic cổ điển */
+        .wood-sign {
+            background: linear-gradient(135deg, #2b1a0b 0%, #120902 100%);
+            color: #ebd393;
+            border-left: 4px solid #4a2c11;
+            border-right: 4px solid #140701;
+            box-shadow: 5px 8px 20px rgba(0,0,0,0.85);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.95);
+            letter-spacing: 0.12em;
+            transition: transform 0.2s;
+        }
+        .wood-sign:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+        
+        /* Hiệu ứng nến bay lơ lửng */
+        @keyframes float-candle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.75; }
+            50% { transform: translateY(-20px) rotate(1deg); opacity: 0.95; }
+        }
+        .floating-candle {
+            animation: float-candle 6s ease-in-out infinite alternate;
+        }
+        
+        /* Hiệu ứng bay của Golden Snitch */
+        @keyframes snitch-fly {
+            0% { transform: translate(-10vw, 40vh) scale(0.6); }
+            30% { transform: translate(30vw, 15vh) scale(1) rotate(15deg); }
+            50% { transform: translate(55vw, 65vh) scale(0.8) rotate(-10deg); }
+            75% { transform: translate(80vw, 25vh) scale(1.2) rotate(20deg); }
+            100% { transform: translate(110vw, 45vh) scale(0.6); }
+        }
+        .golden-snitch {
+            animation: snitch-fly 20s linear infinite;
+        }
+        @keyframes flutter {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(85deg); }
+        }
+        .snitch-wing {
+            animation: flutter 0.08s linear infinite;
+        }
+        /* Rotational effect for music button when playing */
+        @keyframes rotate-magic {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .playing-active {
+            animation: rotate-magic 6s linear infinite;
+        }
+
+        /* Màu mực xanh đặc trưng viết thư cho Harry Potter */
+        .emerald-ink {
+            color: #0f5132;
+        }
+
+        /* HIỆU ỨNG DẤU CHÂN TỰ BƯỚC */
+        @keyframes footstep-fade {
+            0%, 100% { opacity: 0; }
+            10% { opacity: 0.85; }
+            40% { opacity: 0; }
+        }
+        .footstep {
+            animation: footstep-fade 5s infinite;
+            opacity: 0;
+            color: #5c350c;
+        }
+
+        /* HIỆU ỨNG CẦU THANG TỰ DI CHUYỂN */
+        @keyframes stair-shift {
+            0%, 100% { transform: rotate(0deg) translateY(0px) scale(1); }
+            50% { transform: rotate(8deg) translateY(-15px) scale(1.03); }
+        }
+        .moving-stair {
+            animation: stair-shift 15s ease-in-out infinite alternate;
+        }
+
+        /* Hiệu ứng chuyển đổi ảnh mượt mà cho mục Bản đồ khuôn viên */
+        #campus-display-img {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* HIỆU ỨNG SCROLL REVEAL (Chương sách tự động lật mở khi cuộn) */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="magic-stars intro-active">
+
+    <!-- CANVAS WAND SPARKLES THEO CHUỘT & NỔ PHÉP THUẬT -->
+    <canvas id="wand-sparkles-canvas" class="fixed inset-0 pointer-events-none z-[100]"></canvas>
+
+    <!-- HỆ THỐNG SƯƠNG MÙ VOLUMETRIC ĐỘNG -->
+    <div class="fog-container">
+        <div class="fog-layer"></div>
+    </div>
+
+    <!-- MÀN HÌNH MỞ ĐẦU -->
+    <div id="intro-overlay" class="fixed inset-0 z-[99] bg-[#010408] flex flex-col items-center justify-center transition-all duration-1000 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,19,34,0.85)_0%,rgba(1,3,6,1)_100%)] magic-stars opacity-90"></div>
+        
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+            <svg class="w-16 h-16 text-[#ebd393] animate-bounce duration-[4000ms] filter drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]" viewBox="0 0 512 512">
+                <path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm-15.6 130c11-1.2 21.6 3.1 29 11.2 5.5-5.5 12.8-8.8 20.8-9.4 17-1.1 31.8 11.4 33 28.5.5 8-1.7 15.8-6.1 22.1l-.9.9c-8.9 10.1-23.7 13.9-36.5 9.4-4.8 5.6-11.7 8.8-19 8.8-1.5 0-3-.1-4.5-.4-11-2.2-18.7-11.7-19.1-22.9-.2-5.4 1.5-10.7 4.9-14.8-1.6-4.5-2.2-9.3-1.6-14.1 1.2-16.1 14.8-28.5 31-29.3zm120.3 125.7c-3.1 6.3-9.5 10.3-16.6 10.3H168.2c-7.1 0-13.5-4-16.6-10.3l-20-41.1c-2.3-4.8-1.1-10.5 2.9-14l32-28c4-3.5 10-3.2 13.6.8l20 22.2h109.8l20-22.2c3.6-4 9.6-4.3 13.6-.8l32 28c4 3.5 5.2 9.2 2.9 14l-20 41.1z"/>
+            </svg>
+            <p class="magic-brand text-[10px] text-yellow-500/70 mt-3 tracking-[0.3em] uppercase">Hogwarts Owl Post</p>
+        </div>
+
+        <!-- Phong bì thư gửi Harry Potter -->
+        <div id="magic-envelope" onclick="openMagicLetter(event)" class="parchment relative cursor-pointer rounded-2xl p-6 md:p-10 max-w-lg w-[92%] md:w-full flex flex-col justify-between h-[280px] md:h-[340px] hover:scale-[1.03] active:scale-95 transition-all duration-500 shadow-[0_25px_60px_rgba(0,0,0,0.95)] border-4 border-[#543514]">
+            
+            <div class="absolute bottom-5 right-5 md:bottom-8 md:right-8 w-16 h-14 md:w-20 md:h-18 rounded-full bg-gradient-to-br from-red-800 via-red-900 to-black border-2 border-[#543514] flex items-center justify-center shadow-2xl transform rotate-12 transition-transform duration-300 hover:rotate-0">
+                <i class="fa-solid fa-feather-pointed text-[#e2d1b0] text-xl md:text-2xl"></i>
+            </div>
+            
+            <div class="my-auto space-y-3 md:space-y-4 font-serif text-left pl-2 md:pl-6 leading-relaxed">
+                <p class="emerald-ink text-lg sm:text-xl md:text-2xl font-bold italic tracking-wide" style="font-family: 'Lora', 'Times New Roman', serif !important; text-shadow: 1px 1px 1px rgba(0,0,0,0.15);">
+                    BẠN ĐÃ ĐƯỢC MỜI ĐẾN CISV SUMMER CAMP 2026
+                </p>
+                <div class="h-[1.5px] bg-[#0f5132]/20 w-11/12 my-3"></div>
+                <p>
+                    <span class="text-xs sm:text-sm md:text-base text-red-900 italic font-bold tracking-wider animate-pulse" style="font-family: 'Lora', 'Times New Roman', serif !important;">
+                        Nhấn vào để đọc...
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-[9px] text-gray-500/80 uppercase tracking-[0.2em] pointer-events-none">
+            Chạm vào phong thư để mở lối vào học viện
+        </div>
+    </div>
+
+    <!-- FLOATING MUSIC PLAYER -->
+    <div id="magic-audio-player" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#02050a]/95 border border-yellow-600/40 p-3 rounded-full shadow-2xl backdrop-blur-md">
+        <button onclick="toggleMagicMusic(event)" id="music-toggle-btn" class="w-11 h-11 rounded-full bg-gradient-to-tr from-yellow-700 to-amber-600 flex items-center justify-center text-gray-950 focus:outline-none hover:scale-110 transition duration-300 shadow-md">
+            <i id="music-icon" class="fa-solid fa-music text-base"></i>
+        </button>
+        <div class="text-[10px] uppercase font-bold text-yellow-400 tracking-widest pr-3 hidden md:block">
+            <p class="magic-brand leading-none">Hedwig's Theme</p>
+            <p class="text-[8px] text-gray-400 mt-1">Đang phát tự động</p>
+        </div>
+        <audio id="magic-bg-track" autoplay loop preload="auto">
+            <source src="https://www.dropbox.com/scl/fi/r817o6oltnyj6ynhctywv/Harry-Potter-Hedwigs-Theme-John-Williams-WDR-Funkhausorchester-YouTube.mp3?rlkey=rgr4pjdfm7bims5untkfvbnoz&st=o8eervxa&raw=1" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- NAVIGATION MENU -->
+    <nav id="magic-navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#02050a]/95 border-b border-yellow-600/20 backdrop-blur-md py-4 px-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-yellow-500 text-xl"></i>
+                <span class="magic-brand text-base md:text-lg font-bold tracking-widest text-yellow-500">CISV HOGWARTS</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs md:text-sm font-semibold text-gray-300">
+                <a href="#about" class="hover:text-yellow-400 transition tracking-wider">THÔNG BÁO TỪ CISV</a>
+                <a href="#theme" class="hover:text-yellow-400 transition tracking-wider">CHỦ ĐỀ TRẠI 2026</a>
+                <a href="#campus" class="hover:text-yellow-400 transition tracking-wider">BẢN ĐỒ KHU VỰC</a>
+                <a href="#schedule" class="hover:text-yellow-400 transition tracking-wider">LỊCH TRÌNH TRẠI</a>
+                <a href="#packing" class="hover:text-yellow-400 transition tracking-wider">CÁC VẬT DỤNG</a>
+                <a href="#conduct" class="hover:text-yellow-400 transition tracking-wider">BỘ LUẬT ỨNG XỬ</a>
+                <a href="#note" class="hover:text-yellow-400 transition tracking-wider">LƯU Ý PHỤ HUYNH</a>
+                <a href="#staffies" class="hover:text-yellow-400 transition tracking-wider">STAFFIES CỦA TRẠI</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- GOLDEN SNITCH ANIMATION -->
+    <div class="fixed pointer-events-none z-30 golden-snitch">
+        <div class="relative w-4 h-4 bg-gradient-to-tr from-[#ffe8a3] to-[#d4af37] rounded-full shadow-[0_0_15px_#e5c158]">
+            <div class="absolute top-[-4px] left-[-10px] w-6 h-1.5 bg-gray-200/80 rounded-full origin-right snitch-wing"></div>
+            <div class="absolute top-[-4px] right-[-10px] w-6 h-1.5 bg-gray-200/80 rounded-full origin-left snitch-wing"></div>
+        </div>
+    </div>
+
+    <!-- HERO HEADER -->
+    <header class="relative h-screen flex flex-col justify-end items-center px-6 pb-16 md:pb-24 overflow-hidden bg-gradient-to-b from-[#030d22] via-[#020712] to-[#02050a]">
+        <div id="bg-castle" class="absolute inset-0 bg-cover bg-center opacity-45 scale-100 transition-transform duration-1000" style="background-image: url('https://lh3.googleusercontent.com/d/1kTuiK8w6g4knHHHNY3alyyJUrShPDjrh');"></div>
+        <div class="castle-light"></div>
+        
+        <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden hidden md:block">
+            <div class="absolute top-24 left-[12%] w-2 h-10 bg-[#f5d28c] rounded-b-md shadow-[0_0_15px_#f5d28c] opacity-80 floating-candle"></div>
+            <div class="absolute top-48 left-[22%] w-2 h-14 bg-[#f5d28c] rounded-b-md shadow-[0_0_18px_#f5d28c] opacity-75 floating-candle" style="animation-delay: 0.5s;"></div>
+            <div class="absolute top-32 right-[18%] w-2 h-12 bg-[#f5d28c] rounded-b-md shadow-[0_0_15px_#f5d28c] opacity-85 floating-candle" style="animation-delay: 1s;"></div>
+            <div class="absolute top-52 right-[28%] w-2 h-8 bg-[#f5d28c] rounded-b-md shadow-[0_0_12px_#f5d28c] opacity-90 floating-candle" style="animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto text-center z-20">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#about" class="px-8 py-3 bg-gradient-to-r from-yellow-700 to-amber-600 text-gray-950 font-bold text-xs uppercase tracking-widest rounded shadow-2xl hover:scale-105 transition duration-300">Đọc Thư Nhập Học</a>
+                <a href="#theme" class="px-8 py-3 border border-yellow-500/40 text-[#ebd393] font-bold text-xs uppercase tracking-widest rounded hover:bg-yellow-500/10 transition duration-300">Khám Phá Bản Đồ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION I: THƯ BÁO NHẬP HỌC -->
+    <section id="about" class="max-w-4xl mx-auto px-6 py-24 space-y-8 relative reveal-section">
+        <div class="parchment rounded-3xl p-8 md:p-12 space-y-6 shadow-2xl relative overflow-hidden">
+            
+            <div class="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
+                <div class="absolute footstep top-[22%] left-[12%] rotate-[28deg] text-lg" style="animation-delay: 0.5s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[28%] left-[24%] rotate-[42deg] text-lg" style="animation-delay: 1.2s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[38%] left-[32%] rotate-[18deg] text-lg" style="animation-delay: 1.9s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[46%] left-[45%] rotate-[36deg] text-lg" style="animation-delay: 2.6s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[58%] left-[54%] rotate-[12deg] text-lg" style="animation-delay: 3.3s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[68%] left-[66%] rotate-[30deg] text-lg" style="animation-delay: 4.0s;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="absolute footstep top-[78%] left-[74%] rotate-[22deg] text-lg" style="animation-delay: 4.7s;"><i class="fa-solid fa-shoe-prints"></i></div>
+            </div>
+
+            <h2 class="text-2xl md:text-4xl font-bold text-[#2e1d09] flex items-center gap-3 relative z-10">
+                <i class="fa-solid fa-envelope-open-text text-[#63401c] animate-bounce"></i> Thư Báo Nhập Học Hogwarts
+            </h2>
+            <div class="space-y-4 text-amber-950 leading-relaxed text-sm md:text-base italic relative z-10">
+                <p class="font-bold not-italic text-lg emerald-ink">Chào mừng các bạn đến với trại hè CISV Sài Gòn mùa hè 2026!</p>
+                <p>Rất vui vì chúng ta sắp được gặp lại nhau và cùng nhau tạo nên một mùa hè thật vui, thật ý nghĩa.</p>
+                <p>Cuốn PreCamp này sẽ giúp các bạn làm quen với trại, biết trước những điều thú vị đang chờ đón, và chuẩn bị tinh thần sẵn sàng cho hành trình khám phá, kết bạn và cùng nhau học cách sống hoà bình.</p>
+                <p class="font-bold text-[#5c310c] not-italic">Hẹn gặp các bạn tại trại – và đừng quên mang theo nụ cười và một trái tim thật rộng mở nhé!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm pt-4 border-t border-amber-950/20 relative z-10">
+                <div class="p-4 bg-[#ebd7b0]/50 border border-amber-950/25 rounded-xl space-y-1">
+                    <p class="text-amber-900 uppercase tracking-wider font-bold">Thời gian nhập trại</p>
+                    <p class="text-amber-950 font-semibold text-base">09:00 Sáng - Thứ Năm, 02/07/2026</p>
+                </div>
+                <div class="p-4 bg-[#ebd7b0]/50 border border-amber-950/25 rounded-xl space-y-1">
+                    <p class="text-amber-900 uppercase tracking-wider font-bold">Thời gian kết thúc trại</p>
+                    <p class="text-amber-950 font-semibold text-base">16:45 Chiều - Chủ Nhật, 05/07/2026</p>
+                </div>
+                <div class="p-4 bg-[#ebd7b0]/50 border border-amber-950/25 rounded-xl space-y-1 md:col-span-2">
+                    <p class="text-amber-900 uppercase tracking-wider font-bold">Địa điểm Campsite</p>
+                    <p class="text-amber-950 font-semibold text-base">Trường Quốc tế SNA Biên Hòa (International Schools of North America)</p>
+                    <p class="text-xs text-amber-900">Địa chỉ: 397, đường 30/4, phường Quyết Thắng, thành phố Biên Hòa, tỉnh Đồng Nai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION II: CISV & ĐỊNH HƯỚNG GIÁO DỤC -->
+    <section class="max-w-6xl mx-auto px-6 py-16 space-y-12 reveal-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+                <div class="relative group p-2 border-2 border-yellow-500/30 rounded-2xl bg-[#030914] overflow-hidden shadow-2xl">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.PoJN_wFg8sswzEId2xU-rQHaHg?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Doris Twitchell Allen" class="w-64 h-80 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="absolute bottom-4 left-4 right-4 bg-[#010306]/90 p-3 rounded-lg border border-yellow-500/20 text-center">
+                        <p class="magic-brand text-xs font-bold text-yellow-400">Doris Twitchell Allen</p>
+                        <p class="text-[10px] text-gray-400">(1901 - 2002)</p>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-500 italic">Nhà tâm lý học Mỹ sáng lập ra tổ chức CISV vào năm 1951</p>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold text-yellow-500">CISV là gì?</h3>
+                <p class="text-gray-300 leading-relaxed text-sm md:text-base">
+                    <strong>CISV (Children’s International Summer Village)</strong> là một tổ chức giáo dục hoà bình cho trẻ em thông qua hình thức trại hè, do nhà tâm lý học Mỹ Doris Twitchell Allen sáng lập năm 1951.
+                </p>
+                <p class="text-gray-300 leading-relaxed text-sm md:text-base">
+                    Tham gia học viện CISV, cậu sẽ được hoà mình vào một chương trình rèn luyện phép thuật đặc biệt – nơi các hoạt động học tập thực tế giúp chúng ta mở rộng tầm nhìn, thấu hiểu giá trị của sự đa dạng và tôn trọng thế giới xung quanh.
+                </p>
+
+                <div class="pt-4 border-t border-yellow-500/10 space-y-4">
+                    <p class="text-xs uppercase tracking-widest font-bold text-yellow-500">4 Trụ Cột Giáo Dục (Learning by doing)</p>
+                    <div class="grid grid-cols-2 gap-4 text-xs md:text-sm">
+                        <div class="flex items-center gap-2 text-gray-200">
+                            <i class="fa-solid fa-users text-yellow-500"></i> Sự đa dạng (Diversity)
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-200">
+                            <i class="fa-solid fa-handshake-angle text-yellow-500"></i> Mâu thuẫn và giải quyết xung đột (Conflicts and Resolutions)
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-200">
+                            <i class="fa-solid fa-scale-balanced text-yellow-500"></i> Nhân quyền (Human Rights)
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-200">
+                            <i class="fa-solid fa-leaf text-yellow-500"></i> Phát triển bền vững (Sustainable Development)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION III: CHỦ ĐỀ TRẠI -->
+    <section id="theme" class="max-w-6xl mx-auto px-6 py-16 bg-[#02050a]/80 rounded-3xl border border-yellow-500/10 space-y-12 shadow-2xl relative overflow-hidden reveal-section">
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#020813] to-transparent opacity-60"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10">
+            
+            <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="relative group rounded-2xl overflow-hidden border-2 border-yellow-500/30 bg-black shadow-2xl">
+                    <img src="https://lh3.googleusercontent.com/d/1h3kk14hoIf8kNIF3-n7PjNES-or753om" alt="CISV Hogwarts Crest" class="w-full h-auto object-cover group-hover:scale-[1.03] transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x670/071220/eab308?text=CISV+Hogwarts+Crest';">
+                </div>
+                <span class="text-[10px] text-gray-500 mt-2 tracking-wide text-center">Huy hiệu liên kết CISV Hogwarts 2026</span>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold text-yellow-500">CHỦ ĐỀ TRẠI NĂM NAY (CAMP THEME)</h3>
+                
+                <div class="p-5 bg-yellow-500/5 border border-yellow-500/10 rounded-xl space-y-2">
+                    <h4 class="font-bold text-yellow-400 uppercase tracking-wider text-xs md:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-star text-yellow-500 animate-pulse"></i> NỘI DUNG CHỦ ĐỀ 2026: DIVERSITY & CONFLICT AND RESOLUTIONS
+                    </h4>
+                    <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                        Chương trình năm nay đi sâu khai thác hai mảng giáo dục trọng tâm là <strong>Sự đa dạng (Diversity)</strong> và <strong>Mâu thuẫn & Giải quyết xung đột (Conflict and Resolutions)</strong>. Thông qua các bài rèn luyện và hoạt động mô phỏng phép thuật thực tế, học viên sẽ học cách tôn trọng điểm khác biệt của mỗi cá nhân, thấu hiểu giá trị bản thân, đồng thời nâng cao tư duy giải quyết bất đồng hòa bình.
+                    </p>
+                </div>
+
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    Lấy cảm hứng từ Harry Potter, chủ đề <strong class="text-yellow-400">SELF VALUE</strong> được thể hiện qua bốn nhà Hogwarts: 
+                    <span class="text-red-400 font-bold">Gryffindor</span>, 
+                    <span class="text-yellow-400 font-bold">Hufflepuff</span>, 
+                    <span class="text-blue-400 font-bold">Ravenclaw</span> và 
+                    <span class="text-emerald-400 font-bold">Slytherin</span> 
+                    – mỗi nhà đại diện cho những giá trị và cá tính riêng. Mỗi người đều có bản sắc và điểm mạnh khác nhau, và self value nằm ở việc nhận ra, trân trọng và phát huy những giá trị riêng đó thay vì cố gắng trở thành người khác. 
+                </p>
+
+                <div class="space-y-4 pt-4 border-t border-yellow-500/10 text-xs md:text-sm">
+                    <p class="text-gray-300 font-black uppercase tracking-wider text-xs">4 Nhà Ma Thuật & Giá Trị Bản Thân:</p>
+                    
+                    <div class="flex items-start gap-3">
+                        <span class="shrink-0 text-red-400">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <circle cx="12" cy="11.5" r="4.5" />
+                                <path d="M12 7c-2.5 0-4.5 1.5-4.5 4.5 0 2 1.5 3.5 4.5 3.5s4.5-1.5 4.5-3.5C16.5 8.5 14.5 7 12 7z" />
+                                <path d="M10.5 11a1.5 1.5 0 1 1 3 0" />
+                                <path d="M12 13.5v-1" />
+                            </svg>
+                        </span>
+                        <div class="text-gray-300">
+                            <strong class="text-red-400 font-serif">Gryffindor (Sư Tử):</strong> Lòng dũng cảm và kiên định. Giúp cậu tự tin đối mặt với thử thách, vượt qua nỗi sợ hãi và đứng lên giải quyết xung đột ôn hòa.
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <span class="shrink-0 text-emerald-400">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="M8.5 8.5c1.5-1.5 3.5-1.5 5 0s1 3.5-1 5-3.5 1-5 0 .5-3.5 1-5z" />
+                                <path d="M12 12.5c1.5 1.5 2.5 1 3 2.5s-1.5 2-3 1-2.5-1-3-2.5 1.5-2 3-1z" />
+                            </svg>
+                        </span>
+                        <div class="text-gray-300">
+                            <strong class="text-emerald-400 font-serif">Slytherin (Xà Vương):</strong> Sự tham vọng và sắc sảo. Giúp định vị năng lực cá nhân vững vàng, khôn ngoan đưa ra những giải pháp sáng tạo để vượt qua chướng ngại vật.
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <span class="shrink-0 text-yellow-400">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="M12 7c-1.5 0-2.5.5-3 1.5C8.5 10 8.5 12 9.5 13c1 1 2.5 1 3.5 0 1-1 1-3 .5-4.5C13 7.5 12.5 7 12 7z" />
+                                <path d="M10 15h4M11 17h2" />
+                            </svg>
+                        </span>
+                        <div class="text-gray-300">
+                            <strong class="text-yellow-400 font-serif">Hufflepuff (Hắc Kỳ Lửng):</strong> Lòng trung thành và công bằng. Đề cao tinh thần hợp tác, tôn trọng quyền bình đẳng và hướng đến sự phát triển bền vững của cộng đồng.
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <span class="shrink-0 text-blue-400">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="M12 6s-4 2-4 5c0 1.5 1 3 3 4V18h2v-3c2-1 3-2.5 3-4 0-3-4-5-4-5z" />
+                                <path d="M10 9h4" />
+                            </svg>
+                        </span>
+                        <div class="text-gray-300">
+                            <strong class="text-blue-400 font-serif">Ravenclaw (Thiên Ưng):</strong> Trí tuệ và óc sáng tạo. Thúc đẩy tư duy mở, tò mò tìm tòi tri thức mới và tôn trọng sự đa dạng trong văn hóa.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION IV: BẢN ĐỒ KHUÔN VIÊN HỌC VIỆN -->
+    <section id="campus" class="py-16 max-w-6xl mx-auto px-6 space-y-12 relative z-20 reveal-section">
+        <div class="text-center space-y-3">
+            <h2 class="text-2xl md:text-4xl font-bold text-yellow-500">
+                <i class="fa-solid fa-map-location-dot"></i> Khuôn viên trường SNA 
+            </h2>
+            <p class="text-gray-400 text-xs md:text-sm">Gõ nhẹ đũa phép để hiển thị cấu trúc của từng căn phòng bí ẩn</p>
+        </div>
+
+        <div class="parchment rounded-3xl p-6 md:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 relative overflow-hidden">
+            <div class="lg:col-span-4 flex flex-col space-y-2 z-10">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-950/70 mb-2 border-b border-amber-950/20 pb-1">Danh mục địa điểm</p>
+                
+                <button type="button" onclick="showCampusDestination(1)" id="btn-campus-1" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>I.</span> Toàn bộ khuôn viên 
+                </button>
+                <button type="button" onclick="showCampusDestination(2)" id="btn-campus-2" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>II.</span> Cổng trường 
+                </button>
+                <button type="button" onclick="showCampusDestination(3)" id="btn-campus-3" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>III.</span> Thư viện 
+                </button>
+                <button type="button" onclick="showCampusDestination(4)" id="btn-campus-4" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>IV.</span> Nhà ăn 
+                </button>
+                <button type="button" onclick="showCampusDestination(5)" id="btn-campus-5" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>V.</span> Khu sinh hoạt 
+                </button>
+                <button type="button" onclick="showCampusDestination(6)" id="btn-campus-6" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>VI.</span> Kí túc xá 
+                </button>
+                <button type="button" onclick="showCampusDestination(7)" id="btn-campus-7" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>VII.</span> Hồ bơi 
+                </button>
+                <button type="button" onclick="showCampusDestination(8)" id="btn-campus-8" class="campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2">
+                    <span>VIII.</span> Sân bóng 
+                </button>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col space-y-4 z-10 bg-[#fcf8e3]/45 border border-amber-950/20 p-4 md:p-6 rounded-2xl relative">
+                <div class="w-full aspect-video rounded-xl overflow-hidden bg-black/40 border-4 border-[#543514] shadow-inner relative group flex items-center justify-center">
+                    <img id="campus-display-img" src="" alt="Campus Image" class="w-full h-full object-cover group-hover:scale-[1.03] opacity-100">
+                    <div class="absolute bottom-2 left-2 right-2 bg-black/75 text-[10px] text-amber-100/80 px-3 py-1.5 rounded-lg border border-yellow-500/20 text-center">
+                        <i class="fa-solid fa-circle-info mr-1"></i> Hình ảnh thực tế từ trường Quốc tế SNA Biên Hòa
+                    </div>
+                </div>
+                
+                <div id="campus-thumbnails" class="flex flex-wrap gap-2 justify-center py-1"></div>
+
+                <div class="space-y-2 pt-2 border-t border-amber-950/10">
+                    <h4 id="campus-display-title" class="font-bold text-[#2e1d09] text-base md:text-xl uppercase tracking-wider"></h4>
+                    <p id="campus-display-desc" class="text-xs md:text-sm text-amber-950 leading-relaxed font-serif italic"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION V: LỊCH TRÌNH HOẠT ĐỘNG -->
+    <section id="schedule" class="py-24 px-6 bg-[#040812]/50 border-t border-yellow-500/10 reveal-section">
+        <div class="max-w-5xl mx-auto space-y-10">
+            <h2 class="text-2xl md:text-4xl font-bold text-center text-yellow-500">
+                <i class="fa-solid fa-clock-rotate-left"></i> LỊCH TRÌNH HOẠT ĐỘNG (Schedule)
+            </h2>
+
+            <div class="parchment rounded-2xl p-6 md:p-8 shadow-2xl">
+                <div class="flex flex-wrap justify-center gap-2 mb-6 border-b border-amber-900/15 pb-4">
+                    <button type="button" onclick="changeDay(1)" id="tab-day1" class="day-tab px-5 py-2 font-bold rounded border border-amber-900 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm">Ngày 1 (02/07)</button>
+                    <button type="button" onclick="changeDay(2)" id="tab-day2" class="day-tab px-5 py-2 font-bold rounded border border-amber-900 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm">Ngày 2 (03/07)</button>
+                    <button type="button" onclick="changeDay(3)" id="tab-day3" class="day-tab px-5 py-2 font-bold rounded border border-amber-900 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm">Ngày 3 (04/07)</button>
+                    <button type="button" onclick="changeDay(4)" id="tab-day4" class="day-tab px-5 py-2 font-bold rounded border border-amber-100 bg-amber-950 transition text-xs md:text-sm">Ngày 4 (05/07)</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-amber-950" id="schedule-display">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION VI: CHUẨN BỊ HÀNH TRANG -->
+    <section id="packing" class="py-16 bg-[#010408] px-6 reveal-section">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <h2 class="text-2xl md:text-4xl font-bold text-yellow-500">
+                    <i class="fa-solid fa-suitcase"></i> HÀNH LÝ TRẠI SINH (Packing List)
+                </h2>
+                <p class="text-gray-400 text-xs md:text-sm">Hãy chuẩn bị kỹ rương hành lý của bạn tại Hẻm Xéo trước khi tàu rời ga!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="p-6 bg-emerald-950/15 border border-emerald-500/20 rounded-2xl space-y-4">
+                    <h3 class="text-base md:text-lg font-bold text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> CÁC ĐỒ DÙNG NÊN MANG THEO
+                    </h3>
+                    <ul class="space-y-2 text-xs md:text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Quần áo dễ vận động đủ dùng cho 4 ngày</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Giày thể thao & dép có quai hậu để di chuyển an toàn</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Mũ (nón), bình đựng nước cá nhân, dù (ô) gấp gọn</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Trang phục dành riêng cho đêm Fancy Night theo theme Harry Potter</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Thuốc cá nhân (Thuốc kê theo đơn của bác sĩ)</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Đồ dùng vệ sinh cá nhân (bàn chải, kem đánh răng, khăn tắm,...)</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Trang phục bơi để tham gia Water act ở trại</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Bình nước cá nhân để đảm bảo uống đủ nước 1 ngày </li>
+                        <li class="flex items-start gap-2 text-emerald-400"><i class="fa-solid fa-check mt-1"></i> <strong>01 Chăn dày & gối ngủ cá nhân</strong></li>
+                    </ul>
+                </div>
+
+                <div class="p-6 bg-red-950/15 border border-red-500/20 rounded-2xl space-y-4">
+                    <h3 class="text-base md:text-lg font-bold text-red-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-xmark"></i> CÁC VẬT DỤNG KHÔNG ĐƯỢC PHÉP MANG VÀO
+                    </h3>
+                    <ul class="space-y-2 text-xs md:text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Điện thoại di động</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Máy MP3 / iPad / iPod / Đồng hồ thông minh</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Laptop / Máy đọc sách Kindle / Kim từ điển</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Trang sức, tư trang đắt tiền dễ thất lạc</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Board game, bài tây, máy PSP và thiết bị chơi game điện tử</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Các đồ vật sắc nhọn gây nguy hiểm (dao, kéo...)</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Đồ chơi cá nhân</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-red-500 mt-1"></i> Sách, truyện không thuộc nội dung trại</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION VII: CÁC LƯU Ý QUAN TRỌNG -->
+    <section id="note" class="max-w-5xl mx-auto px-6 py-12 space-y-8 reveal-section">
+        <h2 class="text-2xl md:text-4xl font-bold text-center text-yellow-500">
+            <i class="fa-solid fa-feather-pointed"></i> PHỤ HUYNH CẦN LƯU Ý NHỮNG ĐIỀU SAU
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+            <div class="p-5 bg-[#0a121f] border border-yellow-500/10 rounded-xl space-y-2">
+                <h4 class="font-bold text-yellow-400 uppercase tracking-wider"><i class="fa-solid fa-phone-slash mr-1"></i> Vấn Đề Liên Lạc</h4>
+                <p class="text-gray-300">Hạn chế tối đa liên lạc để tạo tính độc lập cho các em. Áp dụng triệt để nguyên tắc: <strong class="text-yellow-400">"NO NEWS MEANS GOOD NEWS"</strong>.</p>
+                <p class="text-gray-400">Trường hợp cần thiết, vui lòng chỉ liên hệ với Leader sau <strong>22h30</strong>.</p>
+            </div>
+
+            <div class="p-5 bg-[#0a121f] border border-yellow-500/10 rounded-xl space-y-2">
+                <h4 class="font-bold text-yellow-400 uppercase tracking-wider"><i class="fa-solid fa-coins mr-1"></i> Tiền Tiêu Vặt</h4>
+                <p class="text-gray-300">Số tiền <strong>TỐI ĐA</strong> được phép mang theo là <strong class="text-yellow-400">500.000 VNĐ</strong> (khuyên chuẩn bị tiền lẻ) để dùng tại Camp Shop.</p>
+                <p class="text-gray-400">Leader sẽ giữ và quản lý hộ khoản tiền này, bàn giao lại cho phụ huynh khi kết thúc (Phụ huynh có thể gửi Leader vào hôm Camp in).</p>
+            </div>
+
+            <div class="p-5 bg-[#0a121f] border border-yellow-500/10 rounded-xl space-y-2">
+                <h4 class="font-bold text-yellow-400 uppercase tracking-wider"><i class="fa-solid fa-heart-pulse mr-1"></i> Rủi Ro & Y Tế</h4>
+                <p class="text-gray-300">Phụ huynh có trách nhiệm cung cấp thông tin trung thực, rõ ràng về yêu cầu y tế, dị ứng thức ăn/thời tiết cho Leader phụ trách.</p>
+                <p class="text-red-400 font-bold mt-2">PHỤ HUYNH BẮT BUỘC PHẢI ĐIỀN HEALTH FORM VÀ GIẤY PHÉP BƠI CHO CÁC BẠN KIDS VÀ GỬI LẠI CHO LEADER PHỤ TRÁCH</p>
+            </div>
+
+            <div class="p-5 bg-[#0a121f] border border-yellow-500/10 rounded-xl space-y-2">
+                <h4 class="font-bold text-yellow-400 uppercase tracking-wider"><i class="fa-solid fa-camera-retro mr-1"></i> BẢO MẬT HÌNH ẢNH NGƯỜI THAM GIA</h4>
+                <p class="text-gray-300"><strong class="text-red-400">ABSOLUTELY NO SOCIAL MEDIA.</strong> Tuyệt đối không đăng tải hình ảnh các bé hoặc để lộ địa điểm Campsite lên mạng xã hội trong suốt trại hè, các Leader sẽ gửi ảnh các bạn nhỏ cho Phụ huynh 1 ngày sau khi trại kết thúc.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION VIII: BỘ LUẬT ỨNG XỬ -->
+    <section id="conduct" class="py-16 bg-[#010408] px-6 reveal-section">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <h2 class="text-2xl md:text-4xl font-bold text-center text-yellow-500">
+                <i class="fa-solid fa-gavel"></i> BỘ LUẬT ỨNG XỬ
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs md:text-sm">
+                <div class="p-6 bg-[#0a121f] border border-yellow-500/15 rounded-2xl space-y-4">
+                    <h3 class="text-base md:text-lg font-bold text-yellow-400 border-b border-yellow-500/10 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-graduate"></i> Dành cho người tham gia (Dưới 18 tuổi)
+                    </h3>
+                    <div class="space-y-3">
+                        <p class="text-gray-200 font-semibold">Tôi luôn hành xử:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Thân thiện, lịch sự và giúp đỡ người khác</li>
+                            <li>Tôn trọng mọi người bất kể tuổi tác, giới tính, chủng tộc, nền tảng văn hóa và niềm tin tôn giáo</li>
+                            <li>Tôn trọng ranh giới, quyền riêng tư và tài sản của người khác</li>
+                            <li>Giữ gìn sự an toàn cho bản thân</li>
+                            <li>Báo cáo hành vi bắt nạt hoặc hành vi không phù hợp của người khác</li>
+                            <li>Trở thành một tấm gương tốt</li>
+                            <li>Chia sẻ cởi mở ý kiến, nhu cầu và mối quan tâm của tôi</li>
+                        </ul>
+                        <p class="text-gray-200 font-semibold">Quyền của tôi:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Được và cảm thấy được an toàn</li>
+                            <li>Được lắng nghe</li>
+                            <li>Được tôn trọng và đối xử một cách công bằng</li>
+                            <li>Bảo vệ khỏi bị lạm dụng bởi người khác hoặc các nguồn từ bên ngoài</li>
+                            <li>Tham gia trên cơ sở bình đẳng, phù hợp với khả năng của tôi</li>
+                        </ul>
+                        <p class="text-red-400 font-semibold">Tuyệt đối không:</p>
+                        <ul class="list-disc list-inside space-y-1 text-red-400/80">
+                            <li>Chế nhạo người khác hoặc để người khác thành trò cười</li>
+                            <li>Bắt nạt người khác</li>
+                            <li>Tham gia và tạo áp lực cho bạn bè, hoặc đẩy người khác vào thế phải làm điều gì đó họ không muốn làm</li>
+                            <li>Phá luật</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-[#0a121f] border border-yellow-500/15 rounded-2xl space-y-4">
+                    <h3 class="text-base md:text-lg font-bold text-yellow-400 border-b border-yellow-500/10 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie"></i> Dành cho người tham gia trên 18 tuổi
+                    </h3>
+                    <div class="space-y-3">
+                        <p class="text-gray-200 font-semibold">Tôi cam kết luôn:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Đặt sự an toàn và phúc lợi của trẻ em CISV lên hàng đầu</li>
+                            <li>Cùng tạo ra môi trường tích cực, bảo vệ trẻ em</li>
+                            <li>Khuyến khích trẻ em nói ra và đưa ra bất kì mối quan tâm nào mà các em có</li>
+                            <li>Lắng nghe tiếng nói của các bạn nhỏ</li>
+                            <li>Đối xử một cách lịch sự - đàng hoàng - tôn trọng với tất cả mọi người</li>
+                            <li>Làm gương cho các hành vi ứng xử tích cực với giá trị CISV: Hữu nghị - Hòa Nhập - Nhiệt Huyết - Gắn Kết - Hợp Tác</li>
+                            <li>Tuân thủ các quy định của CISV, đặc biệt là Chính sách Hành vi và Chính sách Bảo vệ Trẻ em</li>
+                        </ul>
+                        <p class="text-gray-200 font-semibold">Kỷ luật nghiêm ngặt:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Sử dụng ngôn ngữ văn minh, ứng xử phù hợp trực tuyến</li>
+                            <li>Tuyệt đối tránh các hành vi tiếp xúc cơ thể sai luật</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-[#0a121f] border border-yellow-500/15 rounded-2xl space-y-4">
+                    <h3 class="text-base md:text-lg font-bold text-yellow-400 border-b border-yellow-500/10 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i> Dành cho STAFFIES VÀ LEADERS
+                    </h3>
+                    <div class="space-y-3">
+                        <p class="text-gray-200 font-semibold">Tôi cam kết luôn:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Ý thức được rằng hành vi của bản thân tôi, dù trực tiếp hay trên mạng đều có thể ảnh hưởng đến danh tiếng của CISV</li>
+                            <li>Sử dụng ngôn ngữ và hành vi phù hợp trong mọi hình thức giao tiếp</li>
+                            <li>Báo cáo ngay lập tức mọi lo ngại về các hành vi không phù hợp hoặc bị cấm cho Người phụ trách (Person in charge)</li>
+                            <li>Tránh mọi sự tiếp xúc thân thể hoặc sự thể hiện sự thân mật có thể được coi là không phù hợp hoặc lạm dụng quyền lực</li>
+                            <li>Tuân thủ CAMP RULES</li>
+                            <li>Sẵn sàng chất vấn người khác về hành vi mà tôi cảm thấy là trái với Quy tắc Ứng xử</li>
+                        </ul>
+                        <p class="text-gray-200 font-semibold">Kỷ luật nghiêm ngặt:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400">
+                            <li>Sử dụng ngôn ngữ văn minh, ứng xử phù hợp trực tuyến</li>
+                            <li>Tuyệt đối tránh các hành vi tiếp xúc cơ thể sai luật</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION IX: ĐỘI NGŨ STAFFIES -->
+    <section id="staffies" class="py-16 max-w-6xl mx-auto px-6 space-y-12 reveal-section">
+        <div class="text-center space-y-3">
+            <h2 class="text-2xl md:text-4xl font-bold text-yellow-500">
+                <i class="fa-solid fa-user-group"></i> Hội Đồng Giáo Sư (Staffies)
+            </h2>
+            <p class="text-gray-400 text-xs md:text-sm">Gặp gỡ 10 gương mặt thủ lĩnh tài ba của học viện trại hè mùa hè này</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-6xl mx-auto">
+            <!-- Staff 1 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1ryE_yIc0v2dx_v9z-OzV_a22amchrrFz" alt="Tuấn Anh" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Tuấn+Anh';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Tuấn Anh</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 2 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/19D6s-a_6gZG9RkMW4BvfJHVCSQhMDYeq" alt="Kun" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Kun';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Kun</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 3 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1rmwoUt09Vv_DLqv6K-jtk5CIM4FjVpjh" alt="Minh Đăng" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Minh+Đăng';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Minh Đăng</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 4 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1WntrdsQVb_7KQnMrDsQtHYH2QAoiuxYN" alt="Vân Biết Bay" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Vân+Biết+Bay';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Vân Biết Bay</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 5 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1Hq1Oja4vvukUDzEFyEueVpUJbjKPZiKb" alt="Trần Bảo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Trần+Bảo';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Trần Bảo</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 6 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1bFOz9eHMF2IiETmznnXxaDTfQadvI2or" alt="Duy Lê" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Duy+Lê';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Duy Lê</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 7 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1iPKd5jYrUFRJqlyk_7PWgbg1kEy-ZYcK" alt="Long Toe" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Long+Toe';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Long Toe</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 8 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1Bi-URF2huIHIwWcduQwKQgGfdUPzEyZO" alt="Tí Kịd" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Tí+Kịd';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Tí Kịd</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 9 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1gEDZxD1gfDlE5bMz_CXfX1pa4pGLQUm5" alt="Thu Trang" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Thu+Trang';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Thu Trang</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+
+            <!-- Staff 10 -->
+            <div class="w-[46%] sm:w-[30%] md:w-[22%] lg:w-[17%] bg-[#0a121f] border border-yellow-500/10 rounded-2xl p-3 flex flex-col items-center house-hover shrink-0">
+                <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#03070d] border border-yellow-500/20 relative mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1gw0VRCccm5RUubk1Et8qU7FSedPc_lxw" alt="Kẹo Đỗ" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/180x320/0a121f/eab308?text=Kẹo+Đỗ';">
+                </div>
+                <h4 class="font-bold text-gray-200 text-xs md:text-sm text-center">Kẹo Đỗ</h4>
+                <p class="text-[9px] text-yellow-500 uppercase tracking-widest mt-1 text-center">STAFF</p>
+            </div>
+        </div>
+
+        <!-- Emergency Contact Card -->
+        <div class="p-5 bg-yellow-500/5 border border-yellow-500/15 rounded-xl max-w-xl mx-auto text-center space-y-3">
+            <h4 class="magic-font text-yellow-500 font-bold"><i class="fa-solid fa-address-book"></i> Thông Tin Liên Hệ Khẩn Cấp</h4>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 text-xs md:text-sm">
+                <p>Staff Minh Đăng: <strong class="text-yellow-400">077 504 0102</strong></p>
+                <p>Staff Kẹo Đỗ: <strong class="text-yellow-400">086 916 7605</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-yellow-500/10 bg-[#02050a] px-6 text-center text-xs text-gray-500 space-y-3">
+        <p class="magic-font text-yellow-500 font-bold text-base">CISV VIETNAM</p>
+        <p>Minicamp Saigon 2026 - VIVO & MEME</p>
+        <p class="text-[10px] text-gray-600">Trang web hỗ trợ thông tin học viên. Bản quyền thuộc về ban tổ chức.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // 1. DYNAMIC TIMELINE DATA
+        const timelineData = {
+            1: [
+                { time: "09:00", name: "Tham quan (Camp tour)", desc: "Khám phá các khu vực và sơ đồ phòng học trong học viện SNA Biên Hòa." },
+                { time: "10:15", name: "Giải lao (Teabreak)", desc: "Giờ nghỉ ngơi và nạp nhẹ năng lượng giữa buổi." },
+                { time: "10:30", name: "Staff/Leaders Act", desc: "Học phần trải nghiệm được thực hiện bởi các Staff/Leader." },
+                { time: "12:00", name: "Ăn trưa (Lunch)", desc: "Dùng bữa trưa dinh dưỡng chuẩn bị cho các thử thách chiều." },
+                { time: "12:45", name: "Nghỉ trưa (Siesta)/Campshop", desc: "Giờ tĩnh lặng tái tạo sức khỏe cho học viên/Hoặc sẽ có Campshop diễn ra" },
+                { time: "14:00", name: "JC/Supporters Act", desc: "Tiếp tục học phần trải nghiệm sáng tạo buổi chiều." },
+                { time: "15:15", name: "Giải lao (Teabreak)", desc: "Giờ giải lao nhẹ buổi chiều." },
+                { time: "15:30", name: "Activity 1", desc: "Hoạt động gắn kết đồng đội đa sắc màu." },
+                { time: "16:45", name: "Tắm (Shower time)", desc: "Vệ sinh cá nhân, chuẩn bị phục trang tối." },
+                { time: "17:45", name: "Họp đoàn (Delegation time)", desc: "Học viên họp mặt thảo luận cùng Leader." },
+                { time: "18:45", name: "Ăn tối (Dinner)", desc: "Bữa tối ấm cúng cùng đồng đội." },
+                { time: "20:00", name: "Activity 2", desc: "Hoạt động trải nghiệm đặc sắc buổi tối." },
+                { time: "21:30", name: "Lullaby (Hát ru/Chúc ngủ ngon)", desc: "Giai điệu nhẹ nhàng khép lại một ngày ý nghĩa." },
+                { time: "22:00", name: "Ngủ (Lights out)", desc: "Học viên tắt đèn đi ngủ dưỡng sức." }
+            ],
+            2: [
+                { time: "08:00", name: "Thức dậy & Vệ sinh cá nhân (Wake up) và Flag up", desc: "Bắt đầu ngày mới đầy sinh lực." },
+                { time: "08:30", name: "Ăn sáng (Breakfast)", desc: "Bữa sáng dinh dưỡng để bắt đầu rèn luyện." },
+                { time: "09:00", name: "Activity 3", desc: "Hành động thấu hiểu giá trị bản thân." },
+                { time: "10:15", name: "Giải lao (Teabreak)", desc: "Nghỉ ngơi nạp năng lượng." },
+                { time: "10:30", name: "Activity 4", desc: "Bài học rèn luyện về sự đa dạng văn hóa." },
+                { time: "12:00", name: "Ăn trưa (Lunch)", desc: "Bữa trưa hồi phục năng lượng cho các Nhà." },
+                { time: "12:45", name: "Nghỉ trưa (Siesta)", desc: "Giờ ngủ trưa tĩnh lặng." },
+                { time: "14:00", name: "Activity 5", desc: "Mô hình giải quyết mâu thuẫn một cách ôn hòa." },
+                { time: "15:15", name: "Giải lao (Teabreak)", desc: "Nghỉ ngơi giải lao buổi chiều." },
+                { time: "15:30", name: "Activity 6", desc: "Học hỏi và thử thách tư duy nhóm." },
+                { time: "16:45", name: "Tắm (Shower time)", desc: "Vệ sinh cá nhân chuẩn bị đêm thứ hai." },
+                { time: "17:45", name: "Họp đoàn (Delegation time)", desc: "Họp chia sẻ cảm xúc cùng Leader" },
+                { time: "18:45", name: "Ăn tối (Dinner)", desc: "Bữa tối thơm ngon tại nhà ăn học viện." },
+                { time: "20:00", name: "Talent show", desc: "Show diễn được đăng kí bởi các bạn Kids tham gia (các bạn có thể đăng kí với JC hoặc Leader của mình)." },
+                { time: "21:30", name: "Lullaby (Chúc ngủ ngon)", desc: "Bài hát kết thúc ngày rèn luyện." },
+                { time: "22:00", name: "Ngủ (Lights out)", desc: "Tắt đèn nghỉ ngơi đúng giờ." }
+            ],
+            3: [
+                { time: "08:00", name: "Thức dậy & Vệ sinh cá nhân (Wake up) và Flag up", desc: "Năng lượng cho ngày học phần tiếp theo." },
+                { time: "08:30", name: "Ăn sáng (Breakfast)", desc: "Bữa sáng ấm áp." },
+                { time: "09:00", name: "Activity 7", desc: "Trải nghiệm học phần mô phỏng thực tiễn (Simulation)." },
+                { time: "10:15", name: "Giải lao (Teabreak)", desc: "Nhẹ nhàng nghỉ ngơi giữa giờ học." },
+                { time: "10:30", name: "Activity 8", desc: "Phát triển tư duy bảo vệ nhân quyền." },
+                { time: "12:00", name: "Ăn trưa (Lunch)", desc: "Bữa trưa tăng năng lượng chuẩn bị Fancy Night." },
+                { time: "12:45", name: "Nghỉ trưa (Siesta)", desc: "Giờ nghỉ ngơi bắt buộc." },
+                { time: "14:00", name: "Activity 9", desc: "Học phần củng cố tinh thần tôn trọng sự đa dạng." },
+                { time: "15:15", name: "Giải lao (Teabreak)", desc: "Giờ giải lao xế chiều." },
+                { time: "15:30", name: "Activity 10", desc: "Chuẩn bị rương phục trang lộng lẫy cho vũ hội." },
+                { time: "16:45", name: "Tắm (Shower time)", desc: "Chuẩn bị trang phục lộng lẫy nhất." },
+                { time: "17:45", name: "Họp đoàn (Delegation time)", desc: "Họp đoàn chuẩn bị tinh thần." },
+                { time: "18:45", name: "Ăn tối (Dinner)", desc: "Bữa tối thân mật trước khi khai hội." },
+                { time: "20:00", name: "Fancy Night", desc: "Dạ tiệc âm nhạc kết nối đặc sắc của các Nhà hãy mang partner đi cùng nhé ." },
+                { time: "21:30", name: "Lullaby (Hát chúc ngủ ngon)", desc: "Tiếng hát dịu dàng khép lại đêm vũ hội lung linh." },
+                { time: "22:00", name: "Ngủ (Lights out)", desc: "Ngủ sâu dưỡng sức cho ngày tổng kết." }
+            ],
+            4: [
+                { time: "08:00", name: "Thức dậy dọn dẹp", desc: "Chuẩn bị thu xếp hành lý cá nhân." },
+                { time: "08:30", name: "Ăn sáng (Breakfast)", desc: "Bữa sáng cuối cùng của kỳ trại hè 2026." },
+                { time: "09:00", name: "Activity 11", desc: "Học phần đúc kết giá trị bản thân gặt hái được." },
+                { time: "10:15", name: "Giải lao (Teabreak)", desc: "Nghỉ ngơi ngắn." },
+                { time: "10:30", name: "Activity 12", desc: "Lắng nghe chia sẻ, viết thư gửi bản thân trong tương lai." },
+                { time: "12:00", name: "Ăn trưa (Lunch)", desc: "Dùng bữa trưa cuối cùng cùng đồng đội." },
+                { time: "12:45", name: "Nghỉ trưa (Siesta)", desc: "Nghỉ trưa tĩnh lặng thu dọn phòng." },
+                { time: "14:00", name: "Evaluation/Song book", desc: "Hoàn thiện các bản khảo sát và đánh giá chất lượng trại, gửi tặng nhau những cảm xúc vào Song book" },
+                { time: "15:15", name: "Giải lao (Teabreak)", desc: "Nghỉ ngơi ngắn." },
+                { time: "15:30", name: "Chụp hình trại", desc: "Ghi lại những bức ảnh tập thể lưu niệm ý nghĩa nhất." },
+                { time: "16:45", name: "Phụ huynh đón Kids (Camp out)", desc: "Kết thúc kỳ trại hè và chào tạm biệt học viện." }
+            ]
+        };
+
+        function changeDay(dayNum) {
+            document.querySelectorAll(".day-tab").forEach(tab => {
+                tab.className = "day-tab px-5 py-2 font-bold rounded border border-amber-900 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm";
+            });
+            const activeTab = document.getElementById(`tab-day${dayNum}`);
+            if (activeTab) {
+                activeTab.className = "day-tab px-5 py-2 font-bold rounded border border-amber-900 text-amber-100 bg-amber-950 transition text-xs md:text-sm";
+            }
+
+            const listContainer = document.getElementById("schedule-display");
+            if (listContainer && timelineData[dayNum]) {
+                listContainer.innerHTML = timelineData[dayNum].map(item => `
+                    <div class="flex gap-3 p-3 bg-amber-900/5 rounded border-b border-amber-950/10">
+                        <span class="magic-font font-bold text-amber-950 w-12 shrink-0">${item.time}</span>
+                        <div>
+                            <h4 class="font-bold text-amber-950 text-xs md:text-sm uppercase tracking-wide">${item.name}</h4>
+                            <p class="text-[11px] text-amber-900/80 mt-0.5">${item.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Khởi động mặc định Ngày 1
+        changeDay(1);
+
+        // 1.5 DYNAMIC CAMPUS DIRECTORY DATA
+        const campusData = {
+            1: {
+                title: "I. Toàn bộ khuôn viên",
+                images: ["https://lh3.googleusercontent.com/d/1OitRQjpNeSLibBve--p0yDR14oqQkh-t"],
+                desc: "Góc nhìn bao quát toàn bộ học viện với thiết kế hiện đại, quy mô hoành tráng sẵn sàng cho các hoạt động trại hè."
+            },
+            2: {
+                title: "II. Cổng trường",
+                images: ["https://lh3.googleusercontent.com/d/1YYSHeGJOwTQrM5UKNNwjlA5ujGC6A2Tn"],
+                desc: "Cánh cổng lớn vững chãi của học viện, nơi chính thức chào đón các trại sinh và Leader bước vào thế giới CISV."
+            },
+            3: {
+                title: "III. Thư viện",
+                images: [
+                    "https://lh3.googleusercontent.com/d/1Y9epz180Z2L31_kKjNi0bi-G9QVAPxWx",
+                    "https://lh3.googleusercontent.com/d/1x0esShcyZjvyD0PtKgjNWj3wXBWZwnJc"
+                ],
+                desc: "Không gian học tập đầy tính học thuật và nghệ thuật, được trang bị cơ sở vật chất đẳng cấp quốc tế."
+            },
+            4: {
+                title: "IV. Nhà ăn",
+                images: ["https://lh3.googleusercontent.com/d/1ldpXNhDMTxgyM1-Xo8di1Sxns2d7Ctf6"],
+                desc: "Sảnh ăn uống sáng sủa, sạch sẽ, bảo đảm cung cấp đầy đủ các bữa ăn dinh dưỡng chất lượng cho các trại sinh."
+            },
+            5: {
+                title: "V. Khu sinh hoạt",
+                images: [
+                    "https://lh3.googleusercontent.com/d/1Q-nFJ_ir3VpNGqN1-yghMVIHGk1tK6xS",
+                    "https://lh3.googleusercontent.com/d/1fWh7LRbqlJcrI8bmO-rNUSaNeqdnDoaD",
+                    "https://lh3.googleusercontent.com/d/1uGy35fWyqlpXSqaZlYXdtoCcieNi7UKS"
+                ],
+                desc: "Không gian mở rộng rãi, đa chức năng - nơi lý tưởng để tổ chức các buổi thảo luận, sinh hoạt chung và hoạt động nhóm."
+            },
+            6: {
+                title: "VI. Kí túc xá",
+                images: ["https://lh3.googleusercontent.com/d/15GN2Do4vWrx0xopfYr-Lg8avGFktibyP"],
+                desc: "Phòng nghỉ ngơi sạch đẹp, khang trang và yên tĩnh để các trại sinh tái tạo năng lượng sau một ngày hoạt động mệt mỏi."
+            },
+            7: {
+                title: "VII. Hồ bơi",
+                images: ["https://lh3.googleusercontent.com/d/1Q5hB-ZJYFaGLWGPBfUoDldsUtrtic0Sv"],
+                desc: "Hồ bơi rộng lớn ngoài trời trong xanh, sẵn sàng phục vụ các hoạt động rèn luyện thể lực và vui chơi dưới nước lành mạnh."
+            },
+            8: {
+                title: "VIII. Sân bóng",
+                images: ["https://lh3.googleusercontent.com/d/1Q-nFJ_ir3VpNGqN1-yghMVIHGk1tK6xS"],
+                desc: "Sân vận động cỏ nhân tạo tiêu chuẩn cao, không gian rèn luyện lý tưởng cho các hoạt động thể thao ngoài trời."
+            }
+        };
+
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        // TỔNG HỢP ÂM THANH PHÉP THUẬT (Web Audio API)
+        function playSpellSound() {
+            try {
+                const ctx = getAudioContext();
+                if (ctx.state === 'suspended') ctx.resume();
+                
+                const bufferSize = ctx.sampleRate * 0.4;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(200, ctx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(1500, ctx.currentTime + 0.3);
+                
+                const noiseGain = ctx.createGain();
+                noiseGain.gain.setValueAtTime(0.15, ctx.currentTime);
+                noiseGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.35);
+                
+                noise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(ctx.destination);
+                noise.start();
+
+                const now = ctx.currentTime;
+                const frequencies = [880, 1200, 1500, 1760];
+                frequencies.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const oscGain = ctx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.04));
+                    
+                    oscGain.gain.setValueAtTime(0.06, now + (idx * 0.04));
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.04) + 0.4);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(ctx.destination);
+                    osc.start(now + (idx * 0.04));
+                    osc.stop(now + (idx * 0.04) + 0.4);
+                });
+            } catch(e) {
+                console.log("Xung đột bộ giải mã âm thanh Web Audio API:", e);
+            }
+        }
+
+        // TỔNG HỢP TIẾNG GIẤY DA XỘT XOẠT (Parchment Rustle)
+        function playParchmentSound() {
+            try {
+                const ctx = getAudioContext();
+                if (ctx.state === 'suspended') ctx.resume();
+
+                const bufferSize = ctx.sampleRate * 0.5;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(400, ctx.currentTime);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start();
+            } catch(e) {
+                console.log("Web Audio API Error:", e);
+            }
+        }
+
+        function showCampusDestination(idx) {
+            playSpellSound();
+
+            document.querySelectorAll('.campus-btn').forEach(btn => {
+                btn.className = "campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-950/30 text-amber-950 hover:bg-amber-800/10 transition text-xs md:text-sm flex items-center gap-2";
+            });
+            
+            const activeBtn = document.getElementById(`btn-campus-${idx}`);
+            if (activeBtn) {
+                activeBtn.className = "campus-btn text-left px-4 py-2.5 rounded font-bold border border-amber-900 text-amber-100 bg-amber-950 transition text-xs md:text-sm flex items-center gap-2";
+            }
+
+            const data = campusData[idx];
+            if (data) {
+                const imgEl = document.getElementById('campus-display-img');
+                const titleEl = document.getElementById('campus-display-title');
+                const descEl = document.getElementById('campus-display-desc');
+                const thumbContainer = document.getElementById('campus-thumbnails');
+                
+                if (imgEl && titleEl && descEl) {
+                    imgEl.style.opacity = '0';
+                    setTimeout(() => {
+                        imgEl.src = data.images[0];
+                        titleEl.innerText = data.title;
+                        descEl.innerText = data.desc;
+                        imgEl.style.opacity = '1';
+
+                        if (thumbContainer) {
+                            thumbContainer.innerHTML = '';
+                            if (data.images.length > 1) {
+                                data.images.forEach((imgUrl, i) => {
+                                    const thumb = document.createElement('button');
+                                    thumb.type = 'button';
+                                    thumb.className = `w-12 h-8 rounded border-2 overflow-hidden transition-all duration-200 ${i === 0 ? 'border-amber-950 scale-105' : 'border-amber-950/30 opacity-70 hover:opacity-100'}`;
+                                    thumb.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover">`;
+                                    thumb.onclick = (e) => {
+                                        e.stopPropagation();
+                                        playSpellSound();
+                                        imgEl.style.opacity = '0';
+                                        setTimeout(() => {
+                                            imgEl.src = imgUrl;
+                                            imgEl.style.opacity = '1';
+                                        }, 50);
+                                        
+                                        thumbContainer.querySelectorAll('button').forEach((b, idxB) => {
+                                            if (idxB === i) {
+                                                b.className = 'w-12 h-8 rounded border-2 border-amber-950 scale-105 transition-all duration-200';
+                                            } else {
+                                                b.className = 'w-12 h-8 rounded border-2 border-amber-950/30 opacity-70 hover:opacity-100 transition-all duration-200';
+                                            }
+                                        });
+                                    };
+                                    thumbContainer.appendChild(thumb);
+                                });
+                            }
+                        }
+                    }, 50);
+                }
+            }
+        }
+
+        showCampusDestination(1);
+
+        // 2. NAV BAR BLUR ON SCROLL
+        const navbar = document.getElementById("magic-navbar");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("bg-[#02050a]/95", "backdrop-blur-md", "shadow-xl", "py-4", "border-yellow-600/20");
+                navbar.classList.remove("py-5", "border-transparent");
+            } else {
+                navbar.classList.remove("bg-[#02050a]/95", "backdrop-blur-md", "shadow-xl", "py-4", "border-yellow-600/20");
+                navbar.classList.add("py-5", "border-transparent");
+            }
+        });
+
+        // 3. PARALLAX EFFECT FOR CASTLE BACKGROUND
+        const bgCastle = document.getElementById("bg-castle");
+        window.addEventListener("scroll", () => {
+            let offset = window.pageYOffset;
+            if (bgCastle) {
+                bgCastle.style.transform = `translateY(${offset * 0.4}px)`;
+            }
+        });
+
+        // 4. WAND SPARKLES MOUSE INTERACTION
+        const canvas = document.getElementById('wand-sparkles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 1.5;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * 4 - 1.5;
+                this.color = `rgba(212, 175, 55, ${Math.random() * 0.8 + 0.2})`;
+                this.life = 1;
+                this.decay = Math.random() * 0.02 + 0.012;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#e5c158';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function triggerMagicBurst(x, y) {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (particles.length < 300) {
+                for (let i = 0; i < 2; i++) {
+                    particles.push(new Particle(e.clientX, e.clientY));
+                }
+            }
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 5. BACKGROUND MUSIC CONTROLLER
+        let musicPlaying = false;
+        const bgMusic = document.getElementById("magic-bg-track");
+        const musicIcon = document.getElementById("music-icon");
+        const musicBtn = document.getElementById("music-toggle-btn");
+
+        function cleanUpAutoplayListeners() {
+            document.removeEventListener('click', attemptAutoplay);
+            document.removeEventListener('touchstart', attemptAutoplay);
+        }
+
+        function attemptAutoplay() {
+            if (bgMusic) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    if (musicIcon) musicIcon.className = "fa-solid fa-pause";
+                    if (musicBtn) musicBtn.classList.add("playing-active");
+                    cleanUpAutoplayListeners();
+                }).catch(err => {
+                    console.log("Nhạc nền chờ tương tác từ người dùng.");
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            attemptAutoplay();
+            document.addEventListener('click', attemptAutoplay);
+            document.addEventListener('touchstart', attemptAutoplay);
+        });
+
+        function openMagicLetter(event) {
+            event.stopPropagation();
+            
+            const rect = document.getElementById("magic-envelope").getBoundingClientRect();
+            const clickX = rect.left + rect.width / 2;
+            const clickY = rect.top + rect.height / 2;
+            
+            playParchmentSound();
+
+            if (bgMusic) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    if (musicIcon) musicIcon.className = "fa-solid fa-pause";
+                    if (musicBtn) musicBtn.classList.add("playing-active");
+                }).catch(err => {
+                    console.log("Trình phát nhạc bị chặn:", err);
+                });
+            }
+
+            triggerMagicBurst(clickX, clickY);
+
+            const overlay = document.getElementById("intro-overlay");
+            const mainBg = document.getElementById("bg-castle");
+            
+            if (overlay) {
+                overlay.classList.add("opacity-0", "pointer-events-none");
+                document.body.classList.remove("intro-active");
+            }
+            if (mainBg) {
+                mainBg.classList.add("cinematic-zoom");
+            }
+        }
+
+        function toggleMagicMusic(event) {
+            if (event) event.stopPropagation();
+            if (!bgMusic) return;
+
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    if (musicIcon) musicIcon.className = "fa-solid fa-pause";
+                    if (musicBtn) musicBtn.classList.add("playing-active");
+                }).catch(err => console.log("Không thể phát nhạc:", err));
+            } else {
+                bgMusic.pause();
+                musicPlaying = false;
+                if (musicIcon) musicIcon.className = "fa-solid fa-music";
+                if (musicBtn) musicBtn.classList.remove("playing-active");
+            }
+        }
+
+        // HỆ THỐNG PHÁT HIỆN CUỘN TRANG (Scroll Reveal Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entries.length > 0 && entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.reveal-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
